@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase | My Orders</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h2>ShopEase</h2>
+    <nav>
+      <a href="index.html">Shop</a>
+      <a href="cart.html">Cart</a>
+      <a href="orders.html">My Orders</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>My Orders</h1>
+    <div id="orders">Loading orders...</div>
+  </main>
+
+  <script>
+    async function loadOrders() {
+      const token = localStorage.getItem("token");
+      const container = document.getElementById("orders");
+
+      if (!token) {
+        container.innerHTML = "Please <a href='login.html'>login</a> to view your orders.";
+        return;
+      }
+
+      try {
+        const response = await fetch("http://localhost:5000/api/orders/my", {
+          headers: { "Authorization": `Bearer ${token}` }
+        });
+
+        const orders = await response.json();
+
+        if (!response.ok) throw new Error(orders.message || "Could not load orders");
+
+        if (!orders.length) {
+          container.textContent = "You have not placed any orders yet.";
+          return;
+        }
+
+        container.innerHTML = orders.map(order => `
+          <article class="order-card">
+            <h3>Order #${order._id}</h3>
+            <p>Date: ${new Date(order.createdAt).toLocaleString()}</p>
+            <p>Status: ${order.status}</p>
+            <p>Total: ₹${Number(order.total).toLocaleString("en-IN")}</p>
+            <h4>Items</h4>
+            <ul>
+              ${order.items.map(item => `
+                <li>${item.name} — ${item.quantity} × ₹${item.price}</li>
+              `).join("")}
+            </ul>
+          </article>
+          <hr>
+        `).join("");
+      } catch (error) {
+        container.textContent = error.message;
+      }
+    }
+
+    loadOrders();
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>ShopEase | Discover your next favourite</title>
+  <link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">S</span><span>shop<span class="brand-accent">ease</span><small>EVERYDAY FINDS, BETTER</small></span></a>
+  
+<nav>
+  <a class="active" href="index.html">Discover</a>
+  <a href="#products">Shop</a>
+  <a href="cart.html">Cart <span id="cartCount">0</span></a>
+  <a href="orders.html">My Orders</a>
+
+  <a id="loginLink" href="login.html">Login</a>
+  <a id="adminLink" href="admin.html" hidden>Admin</a>
+
+  <button id="logoutBtn" class="nav-logout" hidden onclick="logout()">
+    Logout
+  </button>
+</nav>
+
+</header>
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">THE EVERYDAY EDIT · 2026</span><h1>Good finds.<br><em>Great feeling.</em></h1>
+    <p>Fresh picks for your everyday life. Explore thoughtful essentials across tech, style, home and more.</p>
+    <a class="hero-cta" href="#products">Explore collection <span>↗</span></a>
+    <div class="hero-note"><span class="note-dot"></span> New favourites are waiting for you</div>
+  </div>
+  <div class="hero-art" aria-label="Curated lifestyle shopping collection">
+    <div class="hero-image hero-image-main"></div><div class="hero-image hero-image-small"></div>
+    <div class="floating-tag"><strong>Made for</strong><br>your everyday ✦</div>
+    <div class="hero-stamp">THE<br>GOOD<br>STUFF</div>
+  </div>
+</section>
+<main class="shop-section" id="products">
+  <div class="section-heading"><div><span class="eyebrow dark-eyebrow">A LITTLE BIT OF EVERYTHING</span><h2>Find your <em>favourite.</em></h2></div><p>Handpicked essentials, all in one place.</p></div>
+  <div class="shop-toolbar"><label class="search-wrap"><span>⌕</span><input id="search" placeholder="Search for something lovely..." oninput="displayProducts()"></label><div id="categoryFilters" class="category-filters" aria-label="Filter by category"></div></div>
+  <div class="result-line"><span id="resultCount">Loading collection...</span><span>CURATED FOR YOU ✦</span></div>
+  <div id="productList" class="product-grid"><div class="loading-card">Getting the good stuff ready...</div></div>
+</main>
+<section class="bottom-banner"><div><span class="eyebrow">YOUR NEXT GREAT FIND</span><h2>Little upgrades.<br><em>Big everyday joy.</em></h2></div><a href="#products" class="hero-cta">Keep exploring <span>↗</span></a></section>
+<footer><a class="brand footer-brand" href="index.html"><span class="brand-mark">S</span><span>shop<span class="brand-accent">ease</span></span></a><span>© 2026 ShopEase. Made for everyday discoveries.</span><a href="#products">Back to top ↑</a></footer>
+<script src="app.js"></script>
+</body></html>

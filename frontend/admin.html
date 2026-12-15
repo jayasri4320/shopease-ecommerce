@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | ShopEase</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="brand" href="index.html">ShopEase Admin</a><nav><a href="index.html">Store</a><button onclick="logout()">Logout</button></nav></header>
+<main class="wrap"><h2>Admin dashboard</h2>
+<section class="form-card"><h3>Add product</h3><form id="productForm">
+<input id="name" placeholder="Product name" required><textarea id="description" placeholder="Description"></textarea>
+<input id="price" type="number" min="0.01" step="0.01" placeholder="Price" required>
+<input id="category" placeholder="Category"><input id="image" type="url" placeholder="Image URL">
+<input id="stock" type="number" min="0" step="1" placeholder="Stock quantity" required>
+<button class="btn">Add product</button></form><p id="message" class="message"></p></section>
+<h3>Products</h3><div id="products"></div><h3>Orders</h3><div id="orders"></div></main>
+<script>
+const API="http://localhost:5000/api",token=localStorage.getItem("token");
+if(!token||localStorage.getItem("role")!=="admin")location.href="login.html";
+const headers={"Content-Type":"application/json",Authorization:`Bearer ${token}`};
+function logout(){localStorage.clear();location.href="login.html";}
+async function loadProducts(){
+ const box=document.getElementById("products"),r=await fetch(`${API}/products`),data=await r.json();box.replaceChildren();
+ if(!r.ok){box.textContent=data.message;return;}
+ data.forEach(p=>{const row=document.createElement("div");row.className="cart-row admin-product-row";
+ const thumb=document.createElement("img");thumb.src=p.image||"https://placehold.co/80x80?text=Item";thumb.alt=p.name;thumb.className="admin-thumb";
+ const label=document.createElement("span");label.textContent=`${p.name} — ${p.category||"General"} — ₹${p.price} — Stock: ${p.stock}`;
+ const del=document.createElement("button");del.textContent="Delete";
+ del.onclick=async()=>{if(!confirm("Delete this product?"))return;const x=await fetch(`${API}/products/${p._id}`,{method:"DELETE",headers});const d=await x.json();if(!x.ok)alert(d.message);loadProducts();};
+ row.append(thumb,label,del);box.append(row);});
+}
+document.getElementById("productForm").addEventListener("submit",async e=>{
+ e.preventDefault();const msg=document.getElementById("message");
+ try{
+  const body={name:document.getElementById("name").value,description:document.getElementById("description").value,price:Number(document.getElementById("price").value),category:document.getElementById("category").value,image:document.getElementById("image").value,stock:Number(document.getElementById("stock").value)};
+  const r=await fetch(`${API}/products`,{method:"POST",headers,body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.message);
+  e.target.reset();msg.textContent="Product added.";loadProducts();
+ }catch(err){msg.textContent=err.message;}
+});
+async function loadOrders(){
+ const box=document.getElementById("orders"),r=await fetch(`${API}/orders/all`,{headers}),data=await r.json();box.replaceChildren();
+ if(!r.ok){box.textContent=data.message;return;}
+ data.forEach(o=>{const card=document.createElement("div");card.className="order-card";
+ const title=document.createElement("p");title.textContent=`${o._id} | ${o.user?.name||"Customer"} | ₹${o.totalAmount}`;
+ const select=document.createElement("select");
+ ["Pending","Processing","Shipped","Delivered","Cancelled"].forEach(s=>{const opt=document.createElement("option");opt.value=s;opt.textContent=s;opt.selected=o.status===s;select.append(opt);});
+ const btn=document.createElement("button");btn.textContent="Update status";
+ btn.onclick=async()=>{const x=await fetch(`${API}/orders/${o._id}/status`,{method:"PUT",headers,body:JSON.stringify({status:select.value})});const d=await x.json();if(!x.ok)alert(d.message);loadOrders();};
+ card.append(title,select,btn);box.append(card);});
+}
+loadProducts();loadOrders();
+</script></body></html>
