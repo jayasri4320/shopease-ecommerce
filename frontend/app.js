@@ -1,4 +1,4 @@
-const API = "http://localhost:5000/api";
+const API = "https://shopease-ecommerce-wv6p.onrender.com/api";
 const getToken = () => localStorage.getItem("token");
 let allProducts = [];
 let activeCategory = "All";

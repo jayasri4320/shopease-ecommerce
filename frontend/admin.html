@@ -10,7 +10,7 @@
 <button class="btn">Add product</button></form><p id="message" class="message"></p></section>
 <h3>Products</h3><div id="products"></div><h3>Orders</h3><div id="orders"></div></main>
 <script>
-const API="http://localhost:5000/api",token=localStorage.getItem("token");
+const API="https://shopease-ecommerce-wv6p.onrender.com/api",token=localStorage.getItem("token");
 if(!token||localStorage.getItem("role")!=="admin")location.href="login.html";
 const headers={"Content-Type":"application/json",Authorization:`Bearer ${token}`};
 function logout(){localStorage.clear();location.href="login.html";}
